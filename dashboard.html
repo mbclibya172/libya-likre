@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - libya.likre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        :root {
+            --primary: #6366F1;
+            --primary-light: #818CF8;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --danger: #EF4444;
+            --bg-primary: #0F172A;
+            --bg-secondary: #1E293B;
+            --bg-tertiary: #334155;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            --border: #475569;
+            --gradient-primary: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+            --gradient-secondary: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            --gradient-accent: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.3);
+            --radius: 16px;
+            --radius-sm: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Layout */
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border);
+            padding: 24px;
+            position: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-decoration: none;
+            margin-bottom: 32px;
+        }
+
+        .sidebar-logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            margin-bottom: 8px;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary-light);
+        }
+
+        .nav-item i {
+            width: 20px;
+            height: 20px;
+        }
+
+        .nav-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 24px 0;
+        }
+
+        .sidebar-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+        }
+
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .user-status {
+            font-size: 0.8rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .user-status::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: 50%;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-right: 280px;
+            padding: 24px;
+        }
+
+        /* Header */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .header-title h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .header-title p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .points-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--gradient-accent);
+            border-radius: 100px;
+            font-weight: 700;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+            border-color: var(--primary);
+        }
+
+        .btn-success {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.875rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-primary);
+            opacity: 0.05;
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon.primary { color: var(--primary); }
+        .stat-icon.secondary { color: var(--secondary); }
+        .stat-icon.accent { color: var(--accent); }
+        .stat-icon.danger { color: var(--danger); }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .stat-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .stat-change.up {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--secondary);
+        }
+
+        .stat-change.down {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        /* Card */
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        /* Earn Points Section */
+        .earn-section {
+            margin-bottom: 24px;
+        }
+
+        .earn-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .earn-points {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .earn-points span {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* Task List */
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .task-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .task-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .task-info {
+            flex: 1;
+        }
+
+        .task-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .task-meta {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .task-reward {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: rgba(245, 158, 11, 0.1);
+            border-radius: 100px;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .task-btn {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        /* Accounts Section */
+        .accounts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .account-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+        }
+
+        .account-platform {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .account-info {
+            flex: 1;
+        }
+
+        .account-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .account-handle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .account-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .account-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .account-verified {
+            color: var(--primary);
+        }
+
+        /* Activity Feed */
+        .activity-item {
+            display: flex;
+            gap: 12px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.like { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .activity-icon.follow { background: rgba(99, 102, 241, 0.1); color: var(--primary); }
+        .activity-icon.points { background: rgba(245, 158, 11, 0.1); color: var(--accent); }
+        .activity-icon.success { background: rgba(16, 185, 129, 0.1); color: var(--secondary); }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-text {
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .activity-text strong {
+            color: var(--primary-light);
+        }
+
+        .activity-time {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .quick-action {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .quick-action:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .quick-action i {
+            width: 28px;
+            height: 28px;
+        }
+
+        .quick-action span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--bg-secondary);
+            border: 1px solid var(--secondary);
+            padding: 16px 24px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+        }
+
+        .notification-text {
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-right: 0;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+
+            .header-actions {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i data-lucide="check-circle" style="width: 20px; height: 20px;"></i>
+        </div>
+        <span class="notification-text">تم إضافة المهمة بنجاح! +10 نقاط</span>
+    </div>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <a href="index.html" class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <i data-lucide="zap" style="width: 24px; height: 24px; color: white;"></i>
+                </div>
+                libya.likre
+            </a>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i>
+                    لوحة التحكم
+                </a>
+                <a href="accounts.html" class="nav-item">
+                    <i data-lucide="users"></i>
+                    حساباتي
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <i data-lucide="list-checks"></i>
+                    المهام
+                </a>
+                <a href="promote.html" class="nav-item">
+                    <i data-lucide="rocket"></i>
+                    ترويج
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="bar-chart-2"></i>
+                    الإحصائيات
+                </a>
+
+                <div class="nav-divider"></div>
+
+                <a href="#" class="nav-item">
+                    <i data-lucide="gift"></i>
+                    المكافآت
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="users-round"></i>
+                    الإحالات
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="wallet"></i>
+                    المحفظة
+                </a>
+
+                <div class="nav-divider"></div>
+
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    الإعدادات
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="help-circle"></i>
+                    المساعدة
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <div class="user-name">أحمد محمد</div>
+                        <div class="user-status">متصل الآن</div>
+                    </div>
+                    <i data-lucide="chevron-left" style="width: 20px; height: 20px; color: var(--text-muted);"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div class="header-title">
+                    <h1>مرحباً، أحمد! 👋</h1>
+                    <p>إليك ملخص نشاطك اليومي</p>
+                </div>
+                <div class="header-actions">
+                    <div class="points-badge">
+                        <i data-lucide="coins" style="width: 20px; height: 20px;"></i>
+                        <span>500</span> نقطة
+                    </div>
+                    <button class="btn btn-secondary" onclick="location.href='accounts.html'">
+                        <i data-lucide="plus" style="width: 18px; height: 18px;"></i>
+                        إضافة حساب
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i data-lucide="users" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <div class="stat-value">1,250</div>
+                    <div class="stat-label">إجمالي المتابعين</div>
+                    <div class="stat-change up">
+                        <i data-lucide="trending-up" style="width: 14px; height: 14px;"></i>
+                        +45 اليوم
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon secondary">
+                        <i data-lucide="heart" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <div class="stat-value">890</div>
+                    <div class="stat-label">إجمالي اللايكات</div>
+                    <div class="stat-change up">
+                        <i data-lucide="trending-up" style="width: 14px; height: 14px;"></i>
+                        +23 اليوم
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon accent">
+                        <i data-lucide="zap" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <div class="stat-value">350</div>
+                    <div class="stat-label">النقاط المتاحة</div>
+                    <div class="stat-change up">
+                        <i data-lucide="trending-up" style="width: 14px; height: 14px;"></i>
+                        +50 اليوم
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon danger">
+                        <i data-lucide="target" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <div class="stat-value">85%</div>
+                    <div class="stat-label">معدل الإنجاز</div>
+                    <div class="stat-change down">
+                        <i data-lucide="trending-down" style="width: 14px; height: 14px;"></i>
+                        -5%
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="main-grid">
+                <!-- Left Column -->
+                <div>
+                    <!-- Earn Points -->
+                    <div class="card earn-section">
+                        <div class="card-header">
+                            <h3>
+                                <i data-lucide="zap" style="width: 20px; height: 20px; color: var(--accent);"></i>
+                                اكسب نقاط
+                            </h3>
+                            <div class="earn-points">
+                                <span> الهدف:</span> 500/يوم
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="task-list">
+                                <div class="task-item">
+                                    <div class="task-icon" style="background: linear-gradient(135deg, #833AB4, #E1306C);">
+                                        📷
+                                    </div>
+                                    <div class="task-info">
+                                        <div class="task-title">اعجب ببوست على Instagram</div>
+                                        <div class="task-meta">
+                                            <span>🇱🇾 ليبي</span>
+                                            <span>•</span>
+                                            <span>منذ 5 دقائق</span>
+                                        </div>
+                                    </div>
+                                    <div class="task-reward">
+                                        <i data-lucide="plus" style="width: 14px; height: 14px;"></i>
+                                        +5
+                                    </div>
+                                    <button class="btn btn-primary btn-sm task-btn" onclick="completeTask(this)">
+                                        выполнить
+                                    </button>
+                                </div>
+
+                                <div class="task-item">
+                                    <div class="task-icon" style="background: #1877F2;">
+                                        👍
+                                    </div>
+                                    <div class="task-info">
+                                        <div class="task-title">شارك ببوست على Facebook</div>
+                                        <div class="task-meta">
+                                            <span>🌍 عربي</span>
+                                            <span>•</span>
+                                            <span>منذ 12 دقيقة</span>
+                                        </div>
+                                    </div>
+                                    <div class="task-reward">
+                                        <i data-lucide="plus" style="width: 14px; height: 14px;"></i>
+                                        +10
+                                    </div>
+                                    <button class="btn btn-primary btn-sm task-btn" onclick="completeTask(this)">
+                                        выполнить
+                                    </button>
+                                </div>
+
+                                <div class="task-item">
+                                    <div class="task-icon" style="background: #FF0000;">
+                                        ▶️
+                                    </div>
+                                    <div class="task-info">
+                                        <div class="task-title">اشترك في قناة YouTube</div>
+                                        <div class="task-meta">
+                                            <span>🇱🇾 ليبي</span>
+                                            <span>•</span>
+                                            <span>منذ 20 دقيقة</span>
+                                        </div>
+                                    </div>
+                                    <div class="task-reward">
+                                        <i data-lucide="plus" style="width: 14px; height: 14px;"></i>
+                                        +15
+                                    </div>
+                                    <button class="btn btn-primary btn-sm task-btn" onclick="completeTask(this)">
+                                        выполнить
+                                    </button>
+                                </div>
+
+                                <div class="task-item">
+                                    <div class="task-icon" style="background: #1DA1F2;">
+                                        🔁
+                                    </div>
+                                    <div class="task-info">
+                                        <div class="task-title">ريتويت على Twitter</div>
+                                        <div class="task-meta">
+                                            <span>🌍 عربي</span>
+                                            <span>•</span>
+                                            <span>منذ 30 دقيقة</span>
+                                        </div>
+                                    </div>
+                                    <div class="task-reward">
+                                        <i data-lucide="plus" style="width: 14px; height: 14px;"></i>
+                                        +8
+                                    </div>
+                                    <button class="btn btn-primary btn-sm task-btn" onclick="completeTask(this)">
+                                        выполнить
+                                    </button>
+                                </div>
+
+                                <div class="task-item">
+                                    <div class="task-icon" style="background: #000000;">
+                                        🎵
+                                    </div>
+                                    <div class="task-info">
+                                        <div class="task-title">اعجب بتيك توك</div>
+                                        <div class="task-meta">
+                                            <span>🇱🇾 ليبي</span>
+                                            <span>•</span>
+                                            <span>منذ 45 دقيقة</span>
+                                        </div>
+                                    </div>
+                                    <div class="task-reward">
+                                        <i data-lucide="plus" style="width: 14px; height: 14px;"></i>
+                                        +5
+                                    </div>
+                                    <button class="btn btn-primary btn-sm task-btn" onclick="completeTask(this)">
+                                        выполнить
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="quick-actions">
+                                <a href="tasks.html" class="quick-action">
+                                    <i data-lucide="list"></i>
+                                    <span>عرض الكل</span>
+                                </a>
+                                <a href="promote.html" class="quick-action">
+                                    <i data-lucide="megaphone"></i>
+                                    <span>محتواك</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div>
+                    <!-- My Accounts -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>
+                                <i data-lucide="users" style="width: 20px; height: 20px; color: var(--primary);"></i>
+                                حساباتي
+                            </h3>
+                            <a href="accounts.html" class="btn btn-secondary btn-sm">
+                                إدارة
+                            </a>
+                        </div>
+                        <div class="card-body">
+                            <div class="accounts-list">
+                                <div class="account-item">
+                                    <div class="account-platform" style="background: linear-gradient(135deg, #833AB4, #E1306C);">
+                                        📷
+                                    </div>
+                                    <div class="account-info">
+                                        <div class="account-name">ahmed.art <i data-lucide="check-circle" class="account-verified" style="width: 14px; height: 14px;"></i></div>
+                                        <div class="account-handle">Instagram</div>
+                                    </div>
+                                    <div class="account-stats">
+                                        <div class="account-stat">
+                                            <i data-lucide="users" style="width: 14px; height: 14px;"></i>
+                                            850
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="account-item">
+                                    <div class="account-platform" style="background: #1877F2;">
+                                        👍
+                                    </div>
+                                    <div class="account-info">
+                                        <div class="account-name">Ahmed Media <i data-lucide="check-circle" class="account-verified" style="width: 14px; height: 14px;"></i></div>
+                                        <div class="account-handle">Facebook</div>
+                                    </div>
+                                    <div class="account-stats">
+                                        <div class="account-stat">
+                                            <i data-lucide="users" style="width: 14px; height: 14px;"></i>
+                                            400
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="account-item">
+                                    <div class="account-platform" style="background: #FF0000;">
+                                        ▶️
+                                    </div>
+                                    <div class="account-info">
+                                        <div class="account-name">Ahmed Tech <i data-lucide="check-circle" class="account-verified" style="width: 14px; height: 14px;"></i></div>
+                                        <div class="account-handle">YouTube</div>
+                                    </div>
+                                    <div class="account-stats">
+                                        <div class="account-stat">
+                                            <i data-lucide="users" style="width: 14px; height: 14px;"></i>
+                                            1.2K
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity -->
+                    <div class="card" style="margin-top: 24px;">
+                        <div class="card-header">
+                            <h3>
+                                <i data-lucide="activity" style="width: 20px; height: 20px; color: var(--secondary);"></i>
+                                النشاط الأخير
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i data-lucide="check" style="width: 18px; height: 18px;"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-text">
+                                        حصلت على <strong>+15 متابع</strong> على Instagram
+                                    </div>
+                                    <div class="activity-time">منذ 3 دقائق</div>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon points">
+                                    <i data-lucide="zap" style="width: 18px; height: 18px;"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-text">
+                                        كسبت <strong>+10 نقاط</strong> من مهمة
+                                    </div>
+                                    <div class="activity-time">منذ 8 دقائق</div>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon follow">
+                                    <i data-lucide="user-plus" style="width: 18px; height: 18px;"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-text">
+                                        بدأت متابعة <strong>@libya_tech</strong>
+                                    </div>
+                                    <div class="activity-time">منذ 15 دقيقة</div>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon like">
+                                    <i data-lucide="heart" style="width: 18px; height: 18px;"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-text">
+                                        أعجبت بـ <strong>3 بوستات</strong> على Instagram
+                                    </div>
+                                    <div class="activity-time">منذ 25 دقيقة</div>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i data-lucide="check" style="width: 18px; height: 18px;"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-text">
+                                        حصلت على <strong>+50 لايك</strong> على Facebook
+                                    </div>
+                                    <div class="activity-time">منذ ساعة</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Complete task function
+        function completeTask(btn) {
+            const taskItem = btn.closest('.task-item');
+            const rewardText = taskItem.querySelector('.task-reward').textContent;
+            const reward = parseInt(rewardText.replace(/\D/g, ''));
+            
+            // Change button state
+            btn.textContent = 'جاري...';
+            btn.disabled = true;
+            
+            // Simulate task completion
+            setTimeout(() => {
+                btn.textContent = 'تم! ✓';
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-success');
+                
+                // Show notification
+                showNotification(`تم! ${rewardText} نقاط`);
+                
+                // Update points badge
+                const pointsBadge = document.querySelector('.points-badge span');
+                let currentPoints = parseInt(pointsBadge.textContent);
+                pointsBadge.textContent = currentPoints + reward;
+                
+                // Animate the points change
+                pointsBadge.parentElement.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    pointsBadge.parentElement.style.transform = 'scale(1)';
+                }, 200);
+            }, 1500);
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.querySelector('.notification-text').textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Toggle sidebar on mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

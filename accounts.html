@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملفك الشخصي - libya.likre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        :root {
+            --primary: #6366F1;
+            --primary-light: #818CF8;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --danger: #EF4444;
+            --bg-primary: #0F172A;
+            --bg-secondary: #1E293B;
+            --bg-tertiary: #334155;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            --border: #475569;
+            --gradient-primary: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+            --gradient-secondary: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            --gradient-accent: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.3);
+            --radius: 16px;
+            --radius-sm: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* Layout */
+        .dashboard-layout { display: flex; min-height: 100vh; }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border);
+            padding: 24px;
+            position: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-decoration: none;
+            margin-bottom: 32px;
+        }
+
+        .sidebar-logo-icon {
+            width: 44px; height: 44px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-nav { flex: 1; }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            margin-bottom: 8px;
+        }
+
+        .nav-item:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+        .nav-item.active { background: rgba(99, 102, 241, 0.15); color: var(--primary-light); }
+
+        .nav-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 24px 0;
+        }
+
+        .sidebar-footer { border-top: 1px solid var(--border); padding-top: 24px; }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+        }
+
+        .user-avatar {
+            width: 44px; height: 44px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .user-info { flex: 1; }
+        .user-name { font-weight: 600; font-size: 0.95rem; }
+        .user-status { font-size: 0.8rem; color: var(--secondary); }
+
+        /* Main Content */
+        .main-content { flex: 1; margin-right: 280px; padding: 24px; }
+
+        /* Profile Header */
+        .profile-header {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 100%; height: 120px;
+            background: var(--gradient-primary);
+            opacity: 0.1;
+        }
+
+        .profile-top {
+            display: flex;
+            gap: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-avatar {
+            width: 120px; height: 120px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 4px solid var(--bg-secondary);
+        }
+
+        .profile-info { flex: 1; }
+
+        .profile-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-handle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .profile-bio {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 500px;
+            margin-bottom: 16px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 32px;
+        }
+
+        .profile-stat {
+            text-align: center;
+        }
+
+        .profile-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .profile-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary { background: var(--gradient-primary); color: white; }
+        .btn-secondary { background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid var(--border); }
+        .btn-danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid var(--danger); }
+
+        .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+
+        /* Cards */
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-header h3 { font-size: 1.1rem; font-weight: 600; }
+
+        .card-body { padding: 24px; }
+
+        /* Account Grid */
+        .account-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .account-card {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .account-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .account-platform-icon {
+            width: 64px; height: 64px;
+            margin: 0 auto 16px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .account-card h4 { font-size: 1.1rem; margin-bottom: 4px; }
+        .account-card .handle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+
+        .account-metrics {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .account-metric { text-align: center; }
+        .account-metric-value { font-size: 1.2rem; font-weight: 700; color: var(--primary-light); }
+        .account-metric-label { font-size: 0.75rem; color: var(--text-secondary); }
+
+        .account-status {
+            position: absolute;
+            top: 12px; left: 12px;
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .account-status.active { background: rgba(16, 185, 129, 0.1); color: var(--secondary); }
+        .account-status.paused { background: rgba(245, 158, 11, 0.1); color: var(--accent); }
+
+        .account-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .account-actions .btn { flex: 1; justify-content: center; font-size: 0.8rem; padding: 8px; }
+
+        /* Referral Card */
+        .referral-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+            border: 1px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+        }
+
+        .referral-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+        .referral-desc { color: var(--text-secondary); margin-bottom: 20px; }
+
+        .referral-code {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+        }
+
+        .referral-code span {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--primary-light);
+        }
+
+        .referral-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .referral-stat { text-align: center; }
+        .referral-stat-value { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+        .referral-stat-label { font-size: 0.85rem; color: var(--text-secondary); }
+
+        /* Achievement Badges */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .badge-item {
+            text-align: center;
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .badge-item:hover { transform: translateY(-2px); }
+
+        .badge-icon {
+            width: 56px; height: 56px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .badge-item h4 { font-size: 0.95rem; margin-bottom: 4px; }
+        .badge-item p { font-size: 0.8rem; color: var(--text-secondary); }
+
+        /* Activity Table */
+        .activity-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .activity-table th,
+        .activity-table td {
+            padding: 12px 16px;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .activity-table th {
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .activity-table td { font-size: 0.9rem; }
+
+        .activity-type {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .activity-type-icon {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .positive { color: var(--secondary); }
+        .negative { color: var(--danger); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(100%); }
+            .main-content { margin-right: 0; }
+            .account-grid { grid-template-columns: repeat(2, 1fr); }
+            .badges-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .profile-top { flex-direction: column; align-items: center; text-align: center; }
+            .profile-stats { justify-content: center; }
+            .profile-actions { justify-content: center; }
+            .account-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <i data-lucide="zap" style="width: 24px; height: 24px; color: white;"></i>
+                </div>
+                libya.likre
+            </a>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i data-lucide="layout-dashboard"></i>
+                    لوحة التحكم
+                </a>
+                <a href="accounts.html" class="nav-item active">
+                    <i data-lucide="users"></i>
+                    حساباتي
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <i data-lucide="list-checks"></i>
+                    المهام
+                </a>
+                <a href="promote.html" class="nav-item">
+                    <i data-lucide="rocket"></i>
+                    ترويج
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="bar-chart-2"></i>
+                    الإحصائيات
+                </a>
+
+                <div class="nav-divider"></div>
+
+                <a href="#" class="nav-item">
+                    <i data-lucide="gift"></i>
+                    المكافآت
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="users-round"></i>
+                    الإحالات
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="wallet"></i>
+                    المحفظة
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <div class="user-name">أحمد محمد</div>
+                        <div class="user-status">متصل الآن</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-top">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-info">
+                        <h1 class="profile-name">أحمد محمد</h1>
+                        <p class="profile-handle">@ahmed_libya</p>
+                        <p class="profile-bio">
+                            مبدع محتوى ليبي | مهتم بالتسويق الرقمي | أساعد الناس على النمو على السوشيال ميديا 🚀
+                        </p>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">2,450</div>
+                                <div class="profile-stat-label">متابع</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">890</div>
+                                <div class="profile-stat-label">تفاعل</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">3</div>
+                                <div class="profile-stat-label">حسابات</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">Level 5</div>
+                                <div class="profile-stat-label">المستوى</div>
+                            </div>
+                        </div>
+                        <div class="profile-actions">
+                            <a href="dashboard.html" class="btn btn-primary btn-sm">
+                                <i data-lucide="edit" style="width: 16px; height: 16px;"></i>
+                                تعديل الملف
+                            </a>
+                            <button class="btn btn-secondary btn-sm">
+                                <i data-lucide="share-2" style="width: 16px; height: 16px;"></i>
+                                مشاركة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+                <div>
+                    <!-- My Accounts -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>
+                                <i data-lucide="users" style="width: 20px; height: 20px; color: var(--primary);"></i>
+                                حساباتي المسجلة
+                            </h3>
+                            <button class="btn btn-primary btn-sm">
+                                <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+                                إضافة حساب
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="account-grid">
+                                <div class="account-card">
+                                    <span class="account-status active">نشط</span>
+                                    <div class="account-platform-icon" style="background: linear-gradient(135deg, #833AB4, #E1306C);">
+                                        📷
+                                    </div>
+                                    <h4>ahmed.art</h4>
+                                    <p class="handle">Instagram</p>
+                                    <div class="account-metrics">
+                                        <div class="account-metric">
+                                            <div class="account-metric-value">850</div>
+                                            <div class="account-metric-label">متابع</div>
+                                        </div>
+                                        <div class="account-metric">
+                                            <div class="account-metric-value">234</div>
+                                            <div class="account-metric-label">لايك</div>
+                                        </div>
+                                    </div>
+                                    <div class="account-actions">
+                                        <button class="btn btn-secondary btn-sm">تعديل</button>
+                                        <button class="btn btn-danger btn-sm">حذف</button>
+                                    </div>
+                                </div>
+
+                                <div class="account-card">
+                                    <span class="account-status active">نشط</span>
+                                    <div class="account-platform-icon" style="background: #1877F2;">
+                                        👍
+                                    </div>
+                                    <h4>Ahmed Media</h4>
+                                    <p class="handle">Facebook</p>
+                                    <div class="account-metrics">
+                                        <div class="account-metric">
+                                            <div class="account-metric-value">400</div>
+                                            <div class="account-metric-label">متابع</div>
+                                        </div>
+                                        <div class="account-metric">
+                                            <div class="account-metric-value">156</div>
+                                            <div class="account-metric-label">لايك</div>
+                                        </div>
+                                    </div>
+                                    <div class="account-actions">
+                                        <button class="btn btn-secondary btn-sm">تعديل</button>
+                                        <button class="btn btn-danger btn-sm">حذف</button>
+                                    </div>
+                                </div>
+
+                                <div class="account-card">
+                                    <span class="account-status paused">متوقف</span>
+                                    <div class="account-platform-icon" style="background: #FF0000;">
+                                        ▶️
+                                    </div>
+                                    <h4>Ahmed Tech</h4>
+                                    <p class="handle">YouTube</p>
+                                    <div class="account-metrics">
+                                        <div class="account-metric">
+                                            <div class="account-metric-value">1.2K</div>
+                                            <div class="account-metric-label">مشترك</div>
+                                        </div>
+                                        <div class="account-metric">
+                                            <div class="account-metric-value">89</div>
+                                            <div class="account-metric-label">لايك</div>
+                                        </div>
+                                    </div>
+                                    <div class="account-actions">
+                                        <button class="btn btn-primary btn-sm">تفعيل</button>
+                                        <button class="btn btn-danger btn-sm">حذف</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>
+                                <i data-lucide="activity" style="width: 20px; height: 20px; color: var(--secondary);"></i>
+                                النشاط الأخير
+                            </h3>
+                            <button class="btn btn-secondary btn-sm">عرض الكل</button>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            <table class="activity-table">
+                                <thead>
+                                    <tr>
+                                        <th>النوع</th>
+                                        <th>الوصف</th>
+                                        <th>النقاط</th>
+                                        <th>التاريخ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="activity-type">
+                                                <div class="activity-type-icon" style="background: rgba(99, 102, 241, 0.1); color: var(--primary);">
+                                                    <i data-lucide="user-plus" style="width: 16px; height: 16px;"></i>
+                                                </div>
+                                                متابعة
+                                            </div>
+                                        </td>
+                                        <td>تتابعة @sara_design على Instagram</td>
+                                        <td class="positive">+5</td>
+                                        <td>منذ 5 دقائق</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="activity-type">
+                                                <div class="activity-type-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--danger);">
+                                                    <i data-lucide="heart" style="width: 16px; height: 16px;"></i>
+                                                </div>
+                                                إعجاب
+                                            </div>
+                                        </td>
+                                        <td>أعجبت بـ 3 بوستات على Facebook</td>
+                                        <td class="positive">+15</td>
+                                        <td>منذ 12 دقيقة</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="activity-type">
+                                                <div class="activity-type-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--accent);">
+                                                    <i data-lucide="zap" style="width: 16px; height: 16px;"></i>
+                                                </div>
+                                                ربح
+                                            </div>
+                                        </td>
+                                        <td>حصلت على +20 متابع على Instagram</td>
+                                        <td class="positive">-100</td>
+                                        <td>منذ 30 دقيقة</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="activity-type">
+                                                <div class="activity-type-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--secondary);">
+                                                    <i data-lucide="check-circle" style="width: 16px; height: 16px;"></i>
+                                                </div>
+                                                إنجاز
+                                            </div>
+                                        </td>
+                                        <td>أكملت 10 مهام اليوم</td>
+                                        <td class="positive">+50</td>
+                                        <td>منذ ساعة</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <!-- Referral -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>
+                                <i data-lucide="gift" style="width: 20px; height: 20px; color: var(--accent);"></i>
+                                رابط الإحالة
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="referral-box">
+                                <h4 class="referral-title">ادعُ أصدقاءك</h4>
+                                <p class="referral-desc">احصل على 100 نقطة لكل صديق يسجل!</p>
+                                <div class="referral-code">
+                                    <span id="refCode">LIBYA-AHMED42</span>
+                                    <button class="btn btn-secondary btn-sm" onclick="copyCode()">
+                                        <i data-lucide="copy" style="width: 16px; height: 16px;"></i>
+                                        نسخ
+                                    </button>
+                                </div>
+                                <button class="btn btn-primary" style="width: 100%;">
+                                    <i data-lucide="share" style="width: 18px; height: 18px;"></i>
+                                    مشاركة الرابط
+                                </button>
+                                <div class="referral-stats">
+                                    <div class="referral-stat">
+                                        <div class="referral-stat-value">12</div>
+                                        <div class="referral-stat-label">الأصدقاء</div>
+                                    </div>
+                                    <div class="referral-stat">
+                                        <div class="referral-stat-value">1,200</div>
+                                        <div class="referral-stat-label">النقاط المكتسبة</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>
+                                <i data-lucide="award" style="width: 20px; height: 20px; color: var(--accent);"></i>
+                                الإنجازات
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="badges-grid">
+                                <div class="badge-item">
+                                    <div class="badge-icon" style="background: linear-gradient(135deg, #F59E0B, #D97706);">
+                                        🔥
+                                    </div>
+                                    <h4>متفاعل</h4>
+                                    <p>100 تفاعل</p>
+                                </div>
+                                <div class="badge-item">
+                                    <div class="badge-icon" style="background: linear-gradient(135deg, #6366F1, #8B5CF6);">
+                                        👑
+                                    </div>
+                                    <h4>خبير</h4>
+                                    <p>Level 5</p>
+                                </div>
+                                <div class="badge-item">
+                                    <div class="badge-icon" style="background: linear-gradient(135deg, #10B981, #059669);">
+                                        🤝
+                                    </div>
+                                    <h4>داعم</h4>
+                                    <p>50 متابعة</p>
+                                </div>
+                                <div class="badge-item">
+                                    <div class="badge-icon" style="background: linear-gradient(135deg, #EF4444, #DC2626);">
+                                        ⚡
+                                    </div>
+                                    <h4>نشيط</h4>
+                                    <p>30 يوم</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function copyCode() {
+            const code = document.getElementById('refCode').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('تم نسخ الكود!');
+            });
+        }
+    </script>
+</body>
+</html>
